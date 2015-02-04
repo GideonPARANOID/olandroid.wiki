@@ -8,4 +8,4 @@ I consider the shape of a manoeuvre to be data, & not something which should be 
 
 This week I also started & nearly finished the [outline specification brief](https://github.com/GideonPARANOID/mmp/blob/master/doc/outline-project-specification.odt). This document discusses the project's goals, deliverables & resources used & provides a more concise outline of what the aim of this project is. 
 
-This coming week will involve a fleshing out of the current manoeuvres file, a redesign of the constituent parts of a manoeuvre for efficiencies sake, & thinking of a way
+This coming week will involve a fleshing out of the current manoeuvres file, a redesign of the constituent parts of a manoeuvre for efficiencies sake, & thinking of a way of better visualising the flight.
