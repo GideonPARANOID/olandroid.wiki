@@ -8,4 +8,6 @@ I've added a few items to the action bar this week. Firstly, a shift of the anim
 
 It's been quite a productive week, & part of that has been due to making the application available to some testers, via the Google Play Store (closed) beta testing programme. It lets me see that the app has been running on multiple different devices, of different hardwares & softwares, & see any crash information (none as of yet, thankfully), which will no doubt be useful if I do run into any problems. Also, having a working version out there is inspiring to keep working! It's a great motivator, seeing the 'MMP has been updated' notification on my devices.
 
+Another thing I've got working this week is device testing using [Monkey](https://developer.android.com/tools/help/monkey.html) - a tool which generates loads of random events on a device to seem how resilient the application is to crashing. In a run of 500 events, it didn't crash once, which is good. I'd like to find a way of incorporating this better into my existing test framework though, as I currently have to initiate it manually through `adb` at the moment.
+
 Last but not least, [this week's demo](https://www.youtube.com/watch?v=2vzyJESAEvU&index=6&list=PLFyZMqjrwPwacU4OqQyIyKR6jJGp6z2Kw).
