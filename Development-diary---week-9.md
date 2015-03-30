@@ -28,4 +28,4 @@ There's a few edge cases that still need ironing out, but that's basically it.
 
 Most of the refactoring has been to do with strengthening the interface. Previously, the code wasn't using the features of Java as well as it could be - using public static ints as effectively enums - so I improved & disambiguated things, using enums. This improves encapsulation loads & prevents cases where any value of an integer could be passed when there were actually a limited set of options. Things are much clearer now!
 
-This week's demo.
+[This week's demo](https://www.youtube.com/watch?v=FQvRse0_qmY&list=PLFyZMqjrwPwacU4OqQyIyKR6jJGp6z2Kw&index=10).
