@@ -5,61 +5,27 @@ The animation method is best described as a 'flying wing' - basically a small se
 Now, this took a while to get my head around - & it's still kind of buggy. This animation code is in all of the different parts which make up a flight - the flight, manoeuvres & components. In the components, a method for scaling the back of components needed to be written, then in the manoeuvres there needed to be a method for going through from the beginning to the end & in the flight, there needed to be support for having part of the wing in two manoeuvre when the wing is between the two. The simplest parts to write were the components & flight flying wing bits, but the manoeuvres section was tricky due to components being different lengths & the animation function taking a value between 0 & 1 (the only logical way to implement it).
 
 In pseudocode:
-progress *= getLength();
-
-       for (i = 0; i < components.length
-          && componentsCumulativeLength[i] < progress; i++) {
-          components[i].animate(0f, AnimationStyle.TWO);
-       }
-
-       float cLength = Math.abs(components[i].getLength()),
-          cProgress = (cLength - (componentsCumulativeLength[i] - progress)) / cLength;
-
-       // wing will fit in this component
-       if (componentsCumulativeLength[i] - progress > AnimationManager.WING_LENGTH) {
-
-          // start & end of wing
-          components[i].animate(cProgress,
-             cProgress + (AnimationManager.WING_LENGTH / cLength), AnimationStyle.TWO);
-          i++;
-
-       } else {
-
-          // start of wing
-          components[i].animate(cProgress, 1f, AnimationStyle.TWO);
-
-          float wingLeft = AnimationManager.WING_LENGTH - (cProgress * cLength);
-
-          // scaling component across back
-          for (i++; i < components.length
-             && wingLeft - components[i].getLength() > 0; i++) {
-
-             wingLeft -= components[i].getLength();
-             components[i].animate(1f, AnimationStyle.TWO);
-          }
-
-          if (i < components.length) {
-
-             // end of wing
-             float mid = 1f - ((componentsCumulativeLength[i]
-                - AnimationManager.WING_LENGTH - progress)
-                / Math.abs(components[i].getLength()));
 
 
-             // TODO: fix this flippin' piece
-             // if we go off the end of the cumulative lengths, we get nasty negative scaling
-             if (mid >= 0 && mid <= 1) {
+    get progress through the manoeuvre relative to the total length of all components
 
-                // scaling component across front
-                components[i].animate(mid, AnimationStyle.TWO);
-                i++;
-             }
-          }
+    for every component until the cumulative length of components is more than the progress through the manoeuvre:
+        hide component
 
-       }
+    if the current component's length is less than the length of the wing:
+        animate the current component from start to end within the current component
 
-       if (i < components.length) {
-          for (; i < components.length; i++) {
-             components[i].animate(0f, AnimationStyle.TWO);
-          }
-       }
+    else:
+        animate the back of the wing in the current flight
+        
+        while wing length is more than zero & the wing will fit in the current component:
+            fill the full component
+
+        if still in the manoeuvre
+            animate the front of the wing to the degree of wing left
+
+There's a few edge cases that still need ironing out, but that's basically it.
+
+Most of the refactoring has been to do with strengthening the interface. Previously, the code wasn't using the features of Java as well as it could be - using public static ints as effectively enums - so I improved & disambiguated things, using enums. This improves encapsulation loads & prevents cases where any value of an integer could be passed when there were actually a limited set of options. Things are much clearer now!
+
+This week's demo.
